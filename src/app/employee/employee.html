@@ -1,0 +1,164 @@
+<div class="container">
+    <h2>Employee Management System</h2>
+
+    <!-- Success Message -->
+    <div *ngIf="successMessage" class="alert alert-success">
+        {{ successMessage }}
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="errorMessage" class="alert alert-error">
+        {{ errorMessage }}
+    </div>
+
+    <!-- Form Section -->
+    <div class="form-section">
+        <h3>{{ editingIndex === -1 ? 'Add Employee' : 'Edit Employee' }}</h3>
+        
+        <form (ngSubmit)="onFormSubmit()" class="employee-form">
+            <!-- Name Input -->
+            <div class="form-group">
+                <label for="name">Name: <span class="required">*</span></label>
+                <input 
+                    type="text" 
+                    id="name" 
+                    [(ngModel)]="formData.name" 
+                    name="name"
+                    placeholder="Enter Full Name"
+                    class="form-input">
+                <div *ngIf="fieldErrors.name" class="field-error">{{ fieldErrors.name }}</div>
+            </div>
+
+            <!-- Email Input -->
+            <div class="form-group">
+                <label for="email">Email: <span class="required">*</span></label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    [(ngModel)]="formData.email" 
+                    name="email"
+                    placeholder="Enter Email Address"
+                    class="form-input">
+                <div *ngIf="fieldErrors.email" class="field-error">{{ fieldErrors.email }}</div>
+            </div>
+
+            <!-- Address Input -->
+            <div class="form-group">
+                <label for="address">Address: <span class="required">*</span></label>
+                <textarea 
+                    id="address" 
+                    [(ngModel)]="formData.address" 
+                    name="address"
+                    placeholder="Enter Full Address"
+                    class="form-input"
+                    rows="3"></textarea>
+                <div *ngIf="fieldErrors.address" class="field-error">{{ fieldErrors.address }}</div>
+            </div>
+
+            <!-- Phone Input -->
+            <div class="form-group">
+                <label for="phone">Phone Number: <span class="required">*</span></label>
+                <input 
+                    type="text" 
+                    id="phone" 
+                    [(ngModel)]="formData.phone" 
+                    name="phone"
+                    placeholder="Enter 10-digit Phone Number"
+                    class="form-input">
+                <div *ngIf="fieldErrors.phone" class="field-error">{{ fieldErrors.phone }}</div>
+            </div>
+
+            <!-- Gender Radio Buttons -->
+            <div class="form-group">
+                <label>Gender: <span class="required">*</span></label>
+                <div class="radio-group">
+                    <label *ngFor="let gender of genderOptions" class="radio-label">
+                        <input 
+                            type="radio" 
+                            name="gender" 
+                            [value]="gender"
+                            [(ngModel)]="formData.gender">
+                        {{ gender }}
+                    </label>
+                </div>
+                <div *ngIf="fieldErrors.gender" class="field-error">{{ fieldErrors.gender }}</div>
+            </div>
+
+            <!-- Hobbies Checkboxes -->
+            <div class="form-group">
+                <label>Hobbies: <span class="required">*</span></label>
+                <div class="checkbox-group">
+                    <label *ngFor="let hobby of hobbyOptions" class="checkbox-label">
+                        <input 
+                            type="checkbox" 
+                            name="hobby"
+                            [checked]="isHobbySelected(hobby)"
+                            (change)="onHobbyChange(hobby, $event)">
+                        {{ hobby }}
+                    </label>
+                </div>
+                <div *ngIf="fieldErrors.hobbies" class="field-error">{{ fieldErrors.hobbies }}</div>
+            </div>
+
+            <!-- Designation Dropdown -->
+            <div class="form-group">
+                <label for="designation">Designation: <span class="required">*</span></label>
+                <select 
+                    id="designation" 
+                    [(ngModel)]="formData.designation" 
+                    name="designation"
+                    class="form-input">
+                    <option value="">--Select Designation--</option>
+                    <option *ngFor="let designation of designationOptions" [value]="designation">
+                        {{ designation }}
+                    </option>
+                </select>
+                <div *ngIf="fieldErrors.designation" class="field-error">{{ fieldErrors.designation }}</div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="button-group">
+                <button type="submit" class="btn btn-submit">{{ getButtonText() }}</button>
+                <button type="button" (click)="resetForm()" class="btn btn-reset">Reset</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Employee List Section -->
+    <div class="list-section" *ngIf="employees.length > 0">
+        <h3>Employee List</h3>
+        <div class="table-wrapper">
+            <table class="employee-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Gender</th>
+                        <th>Designation</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let emp of employees; let i = index">
+                        <td>{{ emp.name }}</td>
+                        <td>{{ emp.email }}</td>
+                        <td>{{ emp.phone }}</td>
+                        <td>{{ emp.gender }}</td>
+                        <td>{{ emp.designation }}</td>
+                        <td class="actions">
+                            <button (click)="editEmployee(i)" class="btn-action btn-edit" title="Edit Employee">Edit</button>
+                            <button (click)="deleteEmployee(i)" class="btn-action btn-delete" title="Delete Employee">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="employees.length === 0" class="empty-state">
+        <p>No employees found. Add a new employee to get started.</p>
+    </div>
+
+</div>

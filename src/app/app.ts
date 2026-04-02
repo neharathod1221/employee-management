@@ -1,12 +1,12 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { EmployeeComponent } from './employee/employee'; // Ab ye sahi kaam karega
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [EmployeeComponent], // Yahan Component ka naam hona chahiye
+  template: `<app-employee></app-employee>`, 
 })
 export class App {
-  protected readonly title = signal('employee-management');
+
 }
